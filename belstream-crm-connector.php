@@ -77,7 +77,7 @@ function bscrm_render_settings_page() {
 		return;
 	}
 	$site_name   = bscrm_get_option( 'site_name', sanitize_key( parse_url( home_url(), PHP_URL_HOST ) ) );
-	$webhook_url = bscrm_get_option( 'webhook_url', '' );
+	$webhook_url = bscrm_get_option( 'webhook_url', 'https://requests-and-sales-ffiz.vercel.app/api/webhook/trial' );
 	$api_key     = bscrm_get_option( 'api_key', '' );
 	?>
 	<div class="wrap">
@@ -152,7 +152,7 @@ function bscrm_send_request( $data ) {
 	wp_mail( get_option( 'admin_email' ), $subject, $body );
 
 	// Forward to External CRM Webhook.
-	$webhook_url = bscrm_get_option( 'webhook_url', '' );
+	$webhook_url = bscrm_get_option( 'webhook_url', 'https://requests-and-sales-ffiz.vercel.app/api/webhook/trial' );
 	if ( '' !== $webhook_url ) {
 		wp_remote_post(
 			$webhook_url,
